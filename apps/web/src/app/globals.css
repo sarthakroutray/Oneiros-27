@@ -1,29 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  /* Desert-night palette — sampled from the CA reference mood, not copied */
-  --color-night: #140c07;
-  --color-night-soft: #201409;
-  --color-cream: #f0e7d6;
-  --color-cream-dim: #cfc0a8;
-  --color-ember: #e0662e;
-  --color-terracotta: #b8532a;
-  --color-rust: #8f391b;
-  --color-plum: #6d3f5f;
-  --color-rose: #e786c0;
-  --color-oasis: #8fb4d1;
-  --color-star: #f7f2e6;
+  /* ── Rajasthani core palette ── */
+  --color-marigold: #ff6b35;
+  --color-indigo: #1a1a2e;
+  --color-sand: #f4a261;
+  --color-rani: #e63946;
+  --color-turquoise: #2a9d8f;
+  --color-saffron: #e9c46a;
+  --color-desert-sand: #e9e5d3;
+  --color-charcoal: #264653;
 
-  /* Type voices: poster / serif accent / mono labels / readable body */
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  /* ── Semantic aliases (existing components recolor automatically) ── */
+  --color-night: #1a1a2e;
+  --color-night-soft: #232338;
+  --color-cream: #e9e5d3;
+  --color-cream-dim: #c9c4b4;
+  --color-ember: #ff6b35;
+  --color-terracotta: #e05a2b;
+  --color-rust: #b4451f;
+  --color-plum: #264653;
+  --color-rose: #e63946;
+  --color-oasis: #2a9d8f;
+  --color-star: #e9c46a;
 
-  /* Motion vocabulary */
+  --color-success: #2a9d8f;
+  --color-warning: #e9c46a;
+  --color-danger: #e63946;
+  --color-info: #4c8fbf;
+
+  /* ── Type voices ── */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-accent: var(--font-rajdhani), var(--font-inter), sans-serif;
+  --font-mono: var(--font-rajdhani), ui-monospace, monospace;
+
+  /* ── Motion ── */
   --animate-drift: drift 16s ease-in-out infinite alternate;
   --animate-twinkle: twinkle 6s ease-in-out infinite;
   --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-camel-walk: camel-walk 2s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-caravan: caravan 26s linear infinite;
+  --animate-sway: sway 3.4s ease-in-out infinite;
+  --animate-rangoli: rangoli 2.4s linear infinite;
 
   @keyframes drift {
     from { transform: translateY(0); }
@@ -37,29 +58,79 @@
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
   }
+  @keyframes camel-walk {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-6px) rotate(2deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes caravan {
+    from { transform: translateX(-15%); }
+    to { transform: translateX(115%); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes rangoli {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
 }
 
-/* --- Desert backdrop utilities (deterministic: no Math.random → no hydration mismatch) --- */
+/* ── Rajasthani motifs ── */
+@utility block-print-border {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0z' fill='none' stroke='%23FF6B35' stroke-width='2'/%3E%3Ccircle cx='30' cy='30' r='8' fill='%23E63946'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+@utility mirror-work {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(233, 196, 106, 0.28) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+}
+
+@utility caravan-string {
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--color-sand) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* ── Desert backdrop ── */
 @utility backdrop-stars {
   background-image:
     radial-gradient(1px 1px at 25px 35px, var(--color-star) 50%, transparent 51%),
     radial-gradient(1px 1px at 120px 90px, var(--color-cream-dim) 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 210px 160px, var(--color-star) 50%, transparent 51%),
-    radial-gradient(1px 1px at 320px 60px, var(--color-rose) 50%, transparent 51%);
+    radial-gradient(1px 1px at 320px 60px, var(--color-rani) 50%, transparent 51%);
   background-size: 340px 240px, 420px 300px, 520px 380px, 640px 420px;
 }
 
 @utility backdrop-sun {
-  background: radial-gradient(circle at 35% 30%, #f2913f 0%, var(--color-ember) 45%, var(--color-rust) 78%);
-  box-shadow: 0 0 120px 40px color-mix(in srgb, var(--color-ember) 35%, transparent);
+  background: radial-gradient(circle at 35% 30%, var(--color-saffron) 0%, var(--color-marigold) 45%, var(--color-rust) 78%);
+  box-shadow: 0 0 120px 40px color-mix(in srgb, var(--color-marigold) 35%, transparent);
 }
 
 @utility backdrop-halftone {
   background-image:
-    radial-gradient(2px 2px at 8px 8px, var(--color-ember) 50%, transparent 51%),
-    radial-gradient(2px 2px at 22px 16px, var(--color-rose) 50%, transparent 51%),
-    radial-gradient(2px 2px at 36px 10px, var(--color-oasis) 50%, transparent 51%),
-    radial-gradient(2px 2px at 50px 20px, var(--color-cream) 50%, transparent 51%);
+    radial-gradient(2px 2px at 8px 8px, var(--color-marigold) 50%, transparent 51%),
+    radial-gradient(2px 2px at 22px 16px, var(--color-rani) 50%, transparent 51%),
+    radial-gradient(2px 2px at 36px 10px, var(--color-turquoise) 50%, transparent 51%),
+    radial-gradient(2px 2px at 50px 20px, var(--color-saffron) 50%, transparent 51%);
   background-size: 56px 28px;
   mask-image: linear-gradient(to top, black 5%, transparent 95%);
 }
@@ -67,33 +138,17 @@
 @utility grain-overlay {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
-  opacity: 0.35;
+  opacity: 0.3;
 }
 
 @utility glass-panel {
-  background: color-mix(in srgb, var(--color-cream) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-cream) 18%, transparent);
+  background: color-mix(in srgb, var(--color-desert-sand) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-sand) 26%, transparent);
   backdrop-filter: blur(14px);
 }
 
 @utility poster-shadow {
-  text-shadow: 0.045em 0.045em 0 var(--color-rose), 0.09em 0.09em 0 var(--color-ember);
-}
-
-@layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-night font-sans text-cream; }
-  ::selection { @apply bg-ember text-night; }
-  :focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  text-shadow: 0.04em 0.04em 0 var(--color-rani), 0.08em 0.08em 0 var(--color-marigold);
 }
 
 @utility link-underline {
@@ -105,11 +160,226 @@
     right: 100%;
     bottom: -0.35rem;
     height: 2px;
-    background: var(--color-ember);
+    background: var(--color-marigold);
     transition: right 0.25s ease;
   }
   &:hover::after,
   &:focus-visible::after {
     right: 0;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+  }
+  body {
+    background-color: var(--color-indigo);
+    color: var(--color-desert-sand);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background-color: var(--color-marigold);
+    color: var(--color-indigo);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-marigold);
+    outline-offset: 2px;
+  }
+  /* Caravan-language scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-marigold) var(--color-night-soft);
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--color-night-soft);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-marigold), var(--color-rani));
+    border-radius: 8px;
+    border: 2px solid var(--color-night-soft);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--color-saffron), var(--color-marigold));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@theme {
+  --animate-marquee: marquee 24s linear infinite;
+  --animate-lantern: lantern 10s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 2.4s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes lantern {
+    0%, 100% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(-36px); opacity: 0.95; }
+  }
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 24px rgba(255, 107, 53, 0.35); }
+    50% { box-shadow: 0 0 52px rgba(255, 107, 53, 0.75); }
+  }
+}
+
+@theme {
+  /* Jaipur Pink City sandstone accent */
+  --color-pinkcity: #d77a88;
+
+  /* Poster face: Devanagari-flavoured display, Playfair demoted to taglines */
+  --font-display: var(--font-rozha), var(--font-playfair), Georgia, serif;
+
+  --animate-flag-sway: flag-sway 3s ease-in-out infinite;
+  @keyframes flag-sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+}
+
+/* Leheriya wave-stripe divider (Rajasthani textile) */
+@utility leheriya {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-pinkcity) 0 8px,
+    transparent 8px 16px,
+    var(--color-saffron) 16px 24px,
+    transparent 24px 32px
+  );
+}
+
+@theme {
+  --animate-eq: eq 0.9s ease-in-out infinite;
+  @keyframes eq {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+}
+
+/* Bandhej dot pattern (Rajasthani tie-dye) */
+@utility bandhej {
+  background-image: radial-gradient(circle at 4px 4px, var(--color-pinkcity) 1.2px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+
+@theme {
+  --animate-rangoli-slow: rangoli 14s linear infinite;
+  --animate-rangoli-rev: rangoli 18s linear infinite reverse;
+  --animate-bob: bob 4.5s ease-in-out infinite;
+  --animate-breathe: breathe 3.6s ease-in-out infinite;
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-3px) rotate(2deg); }
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.35; transform: scale(0.92); }
+    50% { opacity: 0.75; transform: scale(1.06); }
+  }
+}
+
+@theme {
+  --animate-aurora: aurora 22s ease-in-out infinite alternate;
+  --animate-burst: burst 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-crowd: crowd 2.6s ease-in-out infinite;
+  --animate-beam: beam 9s linear infinite;
+  --animate-pop: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-marquee-rev: marquee 30s linear infinite reverse;
+  --animate-dust: dust 1.6s ease-out infinite;
+
+  @keyframes aurora {
+    0% { transform: translate3d(-6%, -4%, 0) scale(1); }
+    50% { transform: translate3d(8%, 6%, 0) scale(1.18); }
+    100% { transform: translate3d(-4%, 8%, 0) scale(1.06); }
+  }
+  @keyframes burst {
+    0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(0.2) rotate(var(--rot)); }
+  }
+  @keyframes crowd {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-7px) rotate(1deg); }
+  }
+  @keyframes beam {
+    0% { transform: rotate(-24deg); opacity: 0.25; }
+    50% { transform: rotate(24deg); opacity: 0.6; }
+    100% { transform: rotate(-24deg); opacity: 0.25; }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.16) rotate(-3deg); }
+    100% { transform: scale(1); }
+  }
+  @keyframes dust {
+    0% { opacity: 0.7; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(-14px, 6px, 0) scale(0.3); }
+  }
+}
+
+@utility aurora-blob {
+  filter: blur(70px);
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+@utility sticker {
+  box-shadow: 0 3px 0 0 var(--color-indigo), 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+}
+
+@utility poster-tilt {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 420ms ease;
+  &:hover {
+    transform: perspective(900px) rotateX(6deg) rotateY(-6deg) translateY(-8px) scale(1.03);
+    box-shadow: 0 30px 60px -30px rgba(255, 107, 53, 0.55);
+  }
+}
+
+@layer base {
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-marigold), var(--color-rani));
+    outline: none;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    background: var(--color-desert-sand);
+    border: 2px solid var(--color-indigo);
+    box-shadow: 0 0 10px rgba(233, 196, 106, 0.7);
+    cursor: pointer;
+  }
+  input[type='range']::-moz-range-thumb {
+    height: 14px;
+    width: 14px;
+    border-radius: 999px;
+    background: var(--color-desert-sand);
+    border: 2px solid var(--color-indigo);
+    cursor: pointer;
+  }
+}
+
+@theme {
+  --animate-ping: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  @keyframes ping {
+    75%, 100% { transform: scale(1.7); opacity: 0; }
   }
 }

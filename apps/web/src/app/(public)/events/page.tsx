@@ -1,10 +1,16 @@
+import type { Metadata } from 'next';
+import { CaravanSection } from '@/components/caravan-section';
+import { EventsExplorer } from '@/components/events-explorer';
+
+export const metadata: Metadata = {
+  title: 'Events | Oneiros 2027',
+  description: 'Browse Technical, Cultural and Other events with Free/Paid and Solo/Team filters, rulebooks, prizes and registration.',
+};
+
 export default function EventsPage() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-bold">Events</h1>
-      <p className="text-sm text-[#1e2436]/75">
-        Placeholder route for Major Events and Minor Events (Technical, Cultural, Other) with Free/Paid and Solo/Team filters.
-      </p>
-    </section>
+    <CaravanSection id="events" eyebrow="Stop 02 · Browse & Register" title="Events" tone="marigold">
+      <EventsExplorer />
+    </CaravanSection>
   );
 }

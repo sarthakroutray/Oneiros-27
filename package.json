@@ -28,7 +28,7 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "turbo": "^2.11.17",
+    "turbo": "^2.3.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0"
   },

@@ -1,10 +1,16 @@
+import type { Metadata } from 'next';
+import { CaravanSection } from '@/components/caravan-section';
+import { DashboardExperience } from '@/components/dashboard-experience';
+
+export const metadata: Metadata = {
+  title: 'My Caravan | Oneiros 2027',
+  description: 'Your registrations, team rosters, GHS stay, gatepass and personal Wi-Fi credentials.',
+};
+
 export default function DashboardPage() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-bold">Participant Dashboard</h1>
-      <p className="text-sm text-[#1e2436]/75">
-        Placeholder route for registered events, team roster management, ID document upload, gatepass download, and Wi-Fi credentials.
-      </p>
-    </section>
+    <CaravanSection id="dashboard" eyebrow="Login-required zone · Demo session" title="My Caravan" tone="saffron">
+      <DashboardExperience />
+    </CaravanSection>
   );
 }

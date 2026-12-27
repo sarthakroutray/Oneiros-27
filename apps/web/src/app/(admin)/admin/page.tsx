@@ -1,10 +1,16 @@
+import type { Metadata } from 'next';
+import { CaravanSection } from '@/components/caravan-section';
+import { AdminConsole } from '@/components/admin-console';
+
+export const metadata: Metadata = {
+  title: 'Admin Portals | Oneiros 2027',
+  description: 'Role-gated consoles: Super Admin, Hostel/Accommodation desk, DSW read-only, Club read-only with CSV exports.',
+};
+
 export default function AdminPage() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-bold">Admin Portals</h1>
-      <p className="text-sm text-[#1e2436]/75">
-        Role-gated workspace for Super Admin, Hostel/Accommodation Admin, DSW Admin (Read-Only), and Club Portal (Read-Only).
-      </p>
-    </section>
+    <CaravanSection id="admin" eyebrow="Role-gated · Demo console" title="The Darbar" tone="marigold">
+      <AdminConsole />
+    </CaravanSection>
   );
 }

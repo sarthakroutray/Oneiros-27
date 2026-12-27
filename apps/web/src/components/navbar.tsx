@@ -1,19 +1,28 @@
 'use client';
 
+import { useAudience } from '@/lib/audience-context';
 import { CA_PORTAL_URL, FEST_INFO } from '@oneiros/shared';
+import type { AudienceType } from '@oneiros/shared';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { AudienceToggle } from './audience-toggle';
 
-const NAV_LINKS: { href: string; label: string; external?: boolean }[] = [
+type NavLink = {
+  href: string;
+  label: string;
+  external?: boolean;
+  audiences?: AudienceType[];
+};
+
+const NAV_LINKS: NavLink[] = [
   { href: '/events', label: 'Events' },
   { href: '/map', label: 'Campus & GHS Map' },
   { href: CA_PORTAL_URL, label: 'CA Portal ↗', external: true },
+  { href: '/accommodation', label: 'Accommodation', audiences: ['outhouse'] },
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/admin', label: 'Admin' },
 ];
 
-/* Logo rendered as a color mask so it can flip cream <-> night with the bar */
 const LOGO_MASK_STYLE = {
   maskImage: 'url(/logo.webp)',
   WebkitMaskImage: 'url(/logo.webp)',
@@ -26,6 +35,7 @@ const LOGO_MASK_STYLE = {
 } as const;
 
 export function Navbar() {
+  const { audience } = useAudience();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -35,6 +45,7 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const links = NAV_LINKS.filter((link) => !link.audiences || link.audiences.includes(audience));
   const linkTone = scrolled
     ? 'text-night/70 hover:text-night'
     : 'text-cream/75 hover:text-cream';
@@ -60,7 +71,7 @@ export function Navbar() {
         </Link>
 
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">
-          {NAV_LINKS.map((link) =>
+          {links.map((link) =>
             link.external ? (
               <a
                 key={link.href}
