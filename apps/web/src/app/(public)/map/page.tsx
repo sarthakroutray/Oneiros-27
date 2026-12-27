@@ -1,10 +1,19 @@
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { CaravanSection } from '@/components/caravan-section';
+import { MapExperience } from '@/components/map-experience';
+
+export const metadata: Metadata = {
+  title: 'Campus & GHS Map | Oneiros 2027',
+  description: 'Live 3D Desert Festival twin of the MUJ campus and GHS area with filterable layers, scene controls and audience-tailored highlights.',
+};
+
 export default function MapPage() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-bold">Interactive Campus &amp; GHS Map</h1>
-      <p className="text-sm text-[#1e2436]/75">
-        Placeholder route for Venues &amp; Stages, Facilities, and Barricades &amp; Entry Gates layers plus the approved Outhouse Wi-Fi card.
-      </p>
-    </section>
+    <CaravanSection id="map" eyebrow="Public Access · Live 3D" title="Campus & GHS Map" tone="turquoise">
+      <Suspense fallback={<div className="h-[58vh] min-h-[420px] animate-pulse rounded-3xl bg-night-soft" />}>
+        <MapExperience />
+      </Suspense>
+    </CaravanSection>
   );
 }
